@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERCÚRIO AI • NAGI TECHNOLOGY</title>
+    <!-- Bootstrap 5 + Ícones + Fonte Inter -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+        body {
+            background: #0a0c0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Navbar / cabeçalho */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: #10b981 !important; /* verde esmeralda */
+        }
+        .nagi-tag {
+            color: #9ca3af;
+            font-weight: 400;
+            font-size: 1rem;
+            border-left: 2px solid #10b981;
+            padding-left: 1rem;
+        }
+        /* Cards de preço */
+        .price-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            transition: all 0.2s;
+            color: #f3f4f6;
+        }
+        .price-card:hover {
+            border-color: #10b981;
+            box-shadow: 0 20px 30px -10px rgba(16,185,129,0.2);
+            transform: translateY(-4px);
+        }
+        .price-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+        .btn-outline-emerald {
+            border: 2px solid #10b981;
+            color: #10b981;
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+        }
+        .btn-outline-emerald:hover {
+            background: #10b981;
+            color: #0a0c0f;
+        }
+        .btn-emerald {
+            background: #10b981;
+            color: #0a0c0f;
+            font-weight: 600;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            border: none;
+        }
+        .btn-emerald:hover {
+            background: #0f9b6e;
+            color: #ffffff;
+        }
+        /* Formulário */
+        .form-control, .form-select {
+            background-color: #1f2937;
+            border: 1.5px solid #374151;
+            border-radius: 16px;
+            color: #f3f4f6;
+            padding: 12px 18px;
+        }
+        .form-control:focus {
+            background-color: #1f2937;
+            border-color: #10b981;
+            box-shadow: 0 0 0 0.25rem rgba(16,185,129,0.2);
+            color: #fff;
+        }
+        label {
+            font-weight: 600;
+            color: #d1d5db;
+            margin-bottom: 6px;
+            margin-left: 6px;
+        }
+        /* rodapé fixo */
+        footer {
+            background: #111318;
+            border-top: 1px solid #1f2937;
+            padding: 1.5rem 0;
+            margin-top: auto;
+            text-align: center;
+            color: #6b7280;
+            font-weight: 400;
+        }
+        footer span {
+            color: #10b981;
+        }
+        /* login screen */
+        .login-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #374151;
+            border-radius: 48px;
+            padding: 4rem 3rem;
+            text-align: center;
+            box-shadow: 0 30px 50px -20px #000;
+        }
+        .mercurio-logo {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981 0%, #6ee7b7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+        }
+        .language-toggle {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 50px;
+            padding: 0.25rem;
+        }
+        .language-toggle .btn-check:checked+.btn {
+            background: #10b981;
+            color: #0a0c0f;
+            border-color: #10b981;
+        }
+        .language-toggle .btn {
+            border: none;
+            color: #9ca3af;
+            border-radius: 50px;
+            padding: 0.375rem 1rem;
+        }
+        /* status badge */
+        .badge-status {
+            background: #1f2937;
+            color: #fbbf24;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho fixo -->
+    <nav class="navbar navbar-dark px-3 px-md-5 py-3">
+        <div class="container-fluid">
+            <span class="navbar-brand">MERCÚRIO AI</span>
+            <div class="d-flex align-items-center gap-3">
+                <span class="nagi-tag d-none d-md-block">NAGI TECHNOLOGY S.A</span>
+                <!-- Alternador de idioma -->
+                <div class="language-toggle btn-group" role="group">
+                    <input type="radio" class="btn-check" name="lang" id="langPT" autocomplete="off" checked>
+                    <label class="btn" for="langPT">PT</label>
+                    <input type="radio" class="btn-check" name="lang" id="langEN" autocomplete="off">
+                    <label class="btn" for="langEN">EN</label>
+                </div>
+                <!-- Botão logout (aparece quando logado) -->
+                <button class="btn btn-outline-secondary btn-sm d-none" id="logoutBtn" type="button">
+                    <i class="bi bi-box-arrow-right"></i> <span data-i18n="logout">Sair</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main class="container my-4 flex-grow-1">
+        <!-- TELA DE LOGIN (inicial) -->
+        <div id="loginScreen" class="login-container">
+            <div class="glass-card">
+                <div class="mercurio-logo">MERCÚRIO AI</div>
+                <p class="text-secondary mb-4" data-i18n="loginSub">Faça login para continuar</p>
+                <button class="btn btn-light btn-lg px-5 py-3 rounded-pill" id="googleLoginBtn">
+                    <i class="bi bi-google me-2"></i> <span data-i18n="googleLogin">Entrar com Google</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PAINEL PÓS-LOGIN (inicialmente oculto) -->
+        <div id="dashboard" class="hidden">
+            <!-- Cabeçalho do painel -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between mb-5">
+                <h2 class="fw-bold" style="color:#10b981;">
+                    <i class="bi bi-grid-fill me-2"></i><span data-i18n="dashboard">Painel de Controle</span>
+                </h2>
+                <div class="badge-status" id="statusBadge">
+                    <i class="bi bi-circle-fill me-1" style="color: #fbbf24; font-size: 0.7rem;"></i>
+                    <span id="statusText" data-i18n="loadingStatus">Carregando...</span>
+                </div>
+            </div>
+
+            <!-- ÁREA DE ASSINATURA (cards de preços) -->
+            <div id="assinaturaArea" class="mb-5">
+                <h3 class="h4 mb-4" data-i18n="choosePlan">Escolha seu plano</h3>
+                <div class="row g-4">
+                    <!-- Starter $19.99 -->
+                    <div class="col-md-4">
+                        <div class="price-card h-100 d-flex flex-column">
+                            <h5 class="fw-bold" data-i18n="starter">Starter</h5>
+                            <div class="price">$19.99</div>
+                            <p class="text-secondary" data-i18n="starterDesc">Ideal para começar</p>
+                            <div class="mt-auto">
+                                <a href="https://www.paypal.com/ncp/payment/3ZTZRT45ZN9JN" target="_blank" class="btn btn-outline-emerald w-100">
+                                    <i class="bi bi-paypal me-2"></i><span data-i18n="subscribe">Assinar</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Business $49.99 -->
+                    <div class="col-md-4">
+                        <div class="price-card h-100 d-flex flex-column border-success">
+                            <h5 class="fw-bold" data-i18n="business">Business</h5>
+                            <div class="price">$49.99</div>
+                            <p class="text-secondary" data-i18n="businessDesc">Recursos avançados</p>
+                            <div class="mt-auto">
+                                <a href="https://www.paypal.com/ncp/payment/RUTJGDGJC6KWJ" target="_blank" class="btn btn-outline-emerald w-100">
+                                    <i class="bi bi-paypal me-2"></i><span data-i18n="subscribe">Assinar</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- VIP Anual $199.00 -->
+                    <div class="col-md-4">
+                        <div class="price-card h-100 d-flex flex-column">
+                            <h5 class="fw-bold" data-i18n="vip">VIP Anual</h5>
+                            <div class="price">$199.00</div>
+                            <p class="text-secondary" data-i18n="vipDesc">Melhor custo-benefício</p>
+                            <div class="mt-auto">
+                                <a href="https://www.paypal.com/ncp/payment/GJXBFRS63YESE" target="_blank" class="btn btn-outline-emerald w-100">
+                                    <i class="bi bi-paypal me-2"></i><span data-i18n="subscribe">Assinar</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-secondary mt-4 small" data-i18n="subscriptionNote">
+                    * Após o pagamento, seu status será atualizado em até 2 minutos.
+                </p>
+            </div>
+
+            <!-- ÁREA DE CADASTRO DE PRODUTOS (exibida apenas se assinatura ativa) -->
+            <div id="produtosArea" class="hidden">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card" style="background: #1f2937; border-radius: 32px; border: 1px solid #374151;">
+                            <div class="card-body p-4 p-md-5">
+                                <h3 class="h4 mb-4" style="color:#10b981;">
+                                    <i class="bi bi-box-seam me-2"></i><span data-i18n="productRegistration">Cadastro de Produto</span>
+                                </h3>
+                                <form id="productForm">
+                                    <div class="mb-4">
+                                        <label data-i18n="productName">Nome do Produto</label>
+                                        <input type="text" class="form-control" id="nomeProduto" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label data-i18n="price">Preço</label>
+                                        <input type="text" class="form-control" id="precoProduto" placeholder="R$ 0,00" required>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label data-i18n="category">Categoria</label>
+                                        <input type="text" class="form-control" id="categoriaProduto" placeholder="Ex: Sapatos">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label data-i18n="description">Descrição Detalhada</label>
+                                        <textarea class="form-control" id="descricaoProduto" rows="4"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-emerald w-100 py-3">
+                                        <i class="bi bi-cloud-arrow-up me-2"></i><span data-i18n="saveProduct">Salvar Produto</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerta flutuante para feedback -->
+        <div id="alertaContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </main>
+
+    <!-- Rodapé fixo (sempre visível) -->
+    <footer>
+        <div class="container">
+            <span>UMINO NAGI - I WAS HERE 🍀</span>
+        </div>
+    </footer>
+
+    <!-- ================================================= -->
+    <!-- FIREBASE CONFIG (COLE SEUS DADOS AQUI) -->
+    <!-- ================================================= -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js",
+                "firebase/auth": "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js",
+                "firebase/firestore": "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js"
+            }
+        }
+    </script>
+
+    <script type="module">
+        // ------------------------------------------------------
+        // 1️⃣ ÁREA DE CONFIGURAÇÃO DO FIREBASE (já preenchida com os dados do seu arquivo)
+        // ------------------------------------------------------
+        const firebaseConfig = {
+            apiKey: "AIzaSyDwOTWE0khZ7UiCMynb9hD6Ys0fZSnmU04",
+            authDomain: "bootchat-d81af.firebaseapp.com",
+            projectId: "bootchat-d81af",
+            storageBucket: "bootchat-d81af.firebasestorage.app",
+            messagingSenderId: "617028983838",
+            appId: "1:617028983838:web:cb1987fe43b1657caee20f",
+            measurementId: "G-JNNCGMM419"
+        };
+        // ------------------------------------------------------
+        // FIM DA CONFIGURAÇÃO
+        // ------------------------------------------------------
+
+        // Importações Firebase
+        import { initializeApp } from 'firebase/app';
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'firebase/auth';
+        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
+        // Inicializa Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+        const db = getFirestore(app);
+
+        // Elementos DOM
+        const loginScreen = document.getElementById('loginScreen');
+        const dashboard = document.getElementById('dashboard');
+        const assinaturaArea = document.getElementById('assinaturaArea');
+        const produtosArea = document.getElementById('produtosArea');
+        const statusBadge = document.getElementById('statusBadge');
+        const statusText = document.getElementById('statusText');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        const productForm = document.getElementById('productForm');
+        const alertaContainer = document.getElementById('alertaContainer');
+        const langPT = document.getElementById('langPT');
+        const langEN = document.getElementById('langEN');
+
+        // Estado atual do usuário e idioma
+        let currentUser = null;
+        let currentLang = 'pt'; // padrão
+
+        // ------------------------------------------------------
+        // TRADUÇÕES (i18n)
+        // ------------------------------------------------------
+        const translations = {
+            pt: {
+                logout: 'Sair',
+                loginSub: 'Faça login para continuar',
+                googleLogin: 'Entrar com Google',
+                dashboard: 'Painel de Controle',
+                loadingStatus: 'Carregando...',
+                choosePlan: 'Escolha seu plano',
+                starter: 'Starter',
+                starterDesc: 'Ideal para começar',
+                business: 'Business',
+                businessDesc: 'Recursos avançados',
+                vip: 'VIP Anual',
+                vipDesc: 'Melhor custo-benefício',
+                subscribe: 'Assinar',
+                subscriptionNote: '* Após o pagamento, seu status será atualizado em até 2 minutos.',
+                productRegistration: 'Cadastro de Produto',
+                productName: 'Nome do Produto',
+                price: 'Preço',
+                category: 'Categoria',
+                description: 'Descrição Detalhada',
+                saveProduct: 'Salvar Produto',
+                statusAtivo: 'Assinatura Ativa',
+                statusPendente: 'Assinatura Pendente',
+                statusExpirado: 'Assinatura Expirada',
+                alertSuccess: 'Produto salvo com sucesso!',
+                alertError: 'Erro ao salvar produto.',
+                alertLoginFirst: 'Faça login primeiro.',
+                alertFillFields: 'Preencha os campos obrigatórios.',
+            },
+            en: {
+                logout: 'Logout',
+                loginSub: 'Login to continue',
+                googleLogin: 'Sign in with Google',
+                dashboard: 'Dashboard',
+                loadingStatus: 'Loading...',
+                choosePlan: 'Choose your plan',
+                starter: 'Starter',
+                starterDesc: 'Great to start',
+                business: 'Business',
+                businessDesc: 'Advanced features',
+                vip: 'VIP Annual',
+                vipDesc: 'Best value',
+                subscribe: 'Subscribe',
+                subscriptionNote: '* After payment, your status will update within 2 minutes.',
+                productRegistration: 'Product Registration',
+                productName: 'Product Name',
+                price: 'Price',
+                category: 'Category',
+                description: 'Detailed Description',
+                saveProduct: 'Save Product',
+                statusAtivo: 'Active Subscription',
+                statusPendente: 'Pending Subscription',
+                statusExpirado: 'Expired Subscription',
+                alertSuccess: 'Product saved successfully!',
+                alertError: 'Error saving product.',
+                alertLoginFirst: 'Please log in first.',
+                alertFillFields: 'Please fill in required fields.',
+            }
+        };
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+        }
+
+        langPT.addEventListener('change', () => updateLanguage('pt'));
+        langEN.addEventListener('change', () => updateLanguage('en'));
+
+        // ------------------------------------------------------
+        // FUNÇÕES DE ALERTA
+        // ------------------------------------------------------
+        function mostrarAlerta(mensagem, tipo = 'success') {
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show`;
+            alerta.role = 'alert';
+            alerta.innerHTML = `
+                ${mensagem}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertaContainer.innerHTML = '';
+            alertaContainer.appendChild(alerta);
+            setTimeout(() => alerta.remove(), 4000);
+        }
+
+        // ------------------------------------------------------
+        // MÁSCARA DE PREÇO (simples)
+        // ------------------------------------------------------
+        const precoInput = document.getElementById('precoProduto');
+        precoInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length === 0) {
+                e.target.value = '';
+                return;
+            }
+            value = (parseInt(value) / 100).toFixed(2);
+            e.target.value = 'R$ ' + value.replace('.', ',');
+        });
+
+        // ------------------------------------------------------
+        // GERENCIAMENTO DE USUÁRIO E STATUS
+        // ------------------------------------------------------
+        async function verificarOuCriarUsuario(user) {
+            const userRef = doc(db, 'usuarios', user.uid);
+            const userSnap = await getDoc(userRef);
+            if (!userSnap.exists()) {
+                // Primeiro login: criar com pendente
+                await setDoc(userRef, {
+                    email: user.email,
+                    nome: user.displayName,
+                    foto: user.photoURL,
+                    statusAssinatura: 'pendente',
+                    criadoEm: serverTimestamp(),
+                });
+                return 'pendente';
+            } else {
+                return userSnap.data().statusAssinatura || 'pendente';
+            }
+        }
+
+        async function atualizarUIComStatus(user) {
+            if (!user) {
+                loginScreen.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                logoutBtn.classList.add('d-none');
+                return;
+            }
+            loginScreen.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            logoutBtn.classList.remove('d-none');
+
+            const status = await verificarOuCriarUsuario(user);
+            let statusI18nKey = '';
+            if (status === 'ativo') {
+                statusI18nKey = 'statusAtivo';
+                assinaturaArea.classList.add('hidden');
+                produtosArea.classList.remove('hidden');
+            } else {
+                if (status === 'pendente') statusI18nKey = 'statusPendente';
+                else if (status === 'expirado') statusI18nKey = 'statusExpirado';
+                else statusI18nKey = 'statusPendente';
+                assinaturaArea.classList.remove('hidden');
+                produtosArea.classList.add('hidden');
+            }
+            // Atualiza o texto do status
+            statusText.innerText = translations[currentLang][statusI18nKey] || status;
+        }
+
+        // ------------------------------------------------------
+        // LOGIN COM GOOGLE
+        // ------------------------------------------------------
+        googleLoginBtn.addEventListener('click', async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                console.error('Erro no login:', error);
+                mostrarAlerta('Erro ao fazer login: ' + error.message, 'danger');
+            }
+        });
+
+        // LOGOUT
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                mostrarAlerta('Desconectado', 'success');
+            } catch (error) {
+                console.error('Erro no logout:', error);
+            }
+        });
+
+        // OBSERVADOR DE AUTENTICAÇÃO
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            atualizarUIComStatus(user);
+        });
+
+        // ------------------------------------------------------
+        // SALVAR PRODUTO NO FIRESTORE
+        // ------------------------------------------------------
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) {
+                mostrarAlerta(translations[currentLang].alertLoginFirst, 'warning');
+                return;
+            }
+            const nome = document.getElementById('nomeProduto').value.trim();
+            const precoRaw = document.getElementById('precoProduto').value.trim();
+            const categoria = document.getElementById('categoriaProduto').value.trim() || null;
+            const descricao = document.getElementById('descricaoProduto').value.trim() || null;
+
+            if (!nome || !precoRaw) {
+                mostrarAlerta(translations[currentLang].alertFillFields, 'danger');
+                return;
+            }
+
+            // Extrai valor numérico do preço (formato R$ 1.234,56)
+            let precoNumerico = 0;
+            try {
+                const numericPart = precoRaw.replace(/[^\d,]/g, '').replace(',', '.');
+                precoNumerico = parseFloat(numericPart);
+                if (isNaN(precoNumerico) || precoNumerico <= 0) throw new Error();
+            } catch {
+                mostrarAlerta('Preço inválido', 'danger');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, 'produtos'), {
+                    nome,
+                    preco: precoNumerico,
+                    categoria,
+                    descricao,
+                    usuarioId: currentUser.uid,
+                    criadoEm: serverTimestamp(),
+                });
+                mostrarAlerta(translations[currentLang].alertSuccess, 'success');
+                productForm.reset();
+            } catch (error) {
+                console.error('Erro ao salvar:', error);
+                mostrarAlerta(translations[currentLang].alertError, 'danger');
+            }
+        });
+
+        // Inicializa idioma
+        updateLanguage('pt');
+    </script>
+    <!-- Bootstrap JS (opcional para alguns componentes) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

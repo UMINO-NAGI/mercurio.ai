@@ -1,0 +1,35 @@
+# 1. Public query to list all available products
+query ListProducts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  products {
+    id
+    name
+    price
+    description
+  }
+}
+
+# 2. User-level query to retrieve the current user's profile
+query MyProfile @auth(level: USER) {
+  users(where: {id: {eq_expr: "auth.uid"}}) {
+    id
+    username
+    email
+  }
+}
+
+# 3. User-level mutation to create a new post by the current user
+mutation CreateMyPost($title: String!, $content: String!) @auth(level: USER) {
+  post: posts_insert(data: {
+    userId_expr: "auth.uid",
+    title: $title,
+    content: $content
+  })
+}
+
+# 4. Public mutation to submit general feedback
+mutation SubmitPublicFeedback($message: String!, $category: String) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  feedback: feedback_insert(data: {
+    message: $message,
+    category: $category
+  })
+}

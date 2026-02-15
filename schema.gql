@@ -1,0 +1,48 @@
+type Dealership @table {
+  name: String!
+  contactEmail: String!
+  phoneNumber: String!
+  address: String
+  website: String
+}
+
+type Car @table {
+  dealership: Dealership!
+  make: String!
+  model: String!
+  year: Int!
+  price: Float!
+  createdAt: Timestamp!
+  description: String
+  color: String
+  mileage: Int
+  imageUrl: String
+  status: String
+}
+
+type Customer @table {
+  whatsappNumber: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  email: String
+}
+
+type Inquiry @table {
+  customer: Customer!
+  car: Car
+  message: String!
+  createdAt: Timestamp!
+  status: String!
+  responseGiven: String
+}
+
+type TestDrive @table {
+  customer: Customer!
+  car: Car!
+  scheduledDateTime: Timestamp!
+  location: String!
+  createdAt: Timestamp!
+  status: String!
+  notes: String
+}

@@ -1,0 +1,109 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This is a seed data mutation, only to be run by authenticated administrators.") {
+  dealership_insertMany(data: [
+    {
+      id: "b4d0b1a0-9c2d-4e5f-8a7b-3c1e5f8a7b3c",
+      name: "Luxury Motors",
+      address: "123 Main St, Anytown USA",
+      contactEmail: "contact@luxurymotors.com",
+      phoneNumber: "555-123-4567",
+      website: "https://www.luxurymotors.com"
+    },
+    {
+      id: "c7e2e3f4-1a5b-6c7d-8e9f-0a1b2c3d4e5f",
+      name: "Family Auto",
+      address: "456 Oak Ave, Smallville USA",
+      contactEmail: "info@familyauto.com",
+      phoneNumber: "555-987-6543",
+      website: "https://www.familyauto.com"
+    }
+  ])
+  car_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      dealershipId: "b4d0b1a0-9c2d-4e5f-8a7b-3c1e5f8a7b3c",
+      make: "Porsche",
+      model: "911",
+      year: 2023,
+      price: 120000.00,
+      color: "Red",
+      mileage: 1500,
+      description: "Sporty and luxurious.",
+      imageUrl: "https://example.com/porsche911.jpg",
+      status: "Available"
+    },
+    {
+      id: "f8e7d6c5-b4a3-2b1c-0d9e-8f7a6b5c4d3e",
+      dealershipId: "b4d0b1a0-9c2d-4e5f-8a7b-3c1e5f8a7b3c",
+      make: "Mercedes-Benz",
+      model: "C-Class",
+      year: 2022,
+      price: 55000.00,
+      color: "Black",
+      mileage: 10000,
+      description: "Elegant and comfortable sedan.",
+      imageUrl: "https://example.com/mercedescclass.jpg",
+      status: "Available"
+    },
+    {
+      id: "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+      dealershipId: "c7e2e3f4-1a5b-6c7d-8e9f-0a1b2c3d4e5f",
+      make: "Honda",
+      model: "CR-V",
+      year: 2021,
+      price: 30000.00,
+      color: "Silver",
+      mileage: 25000,
+      description: "Reliable family SUV.",
+      imageUrl: "https://example.com/hondacrv.jpg",
+      status: "Available"
+    }
+  ])
+  customer_insertMany(data: [
+    {
+      id: "0d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+      firstName: "Alice",
+      lastName: "Smith",
+      whatsappNumber: "+15551112222",
+      email: "alice@example.com",
+      createdAt_expr: "request.time"
+    },
+    {
+      id: "a0b1c2d3-e4f5-6a7b-8c9d-0e1f2a3b4c5d",
+      firstName: "Bob",
+      lastName: "Johnson",
+      whatsappNumber: "+15553334444",
+      email: "bob@example.com",
+      createdAt_expr: "request.time"
+    }
+  ])
+  inquiry_insertMany(data: [
+    {
+      id: "e9f8d7c6-a5b4-3c2d-1e0f-9a8b7c6d5e4f",
+      customerId: "0d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+      carId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      message: "Interested in the Porsche 911. Can I get more details?",
+      status: "New",
+      createdAt_expr: "request.time"
+    },
+    {
+      id: "b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e",
+      customerId: "a0b1c2d3-e4f5-6a7b-8c9d-0e1f2a3b4c5d",
+      carId: "f8e7d6c5-b4a3-2b1c-0d9e-8f7a6b5c4d3e",
+      message: "Looking for a comfortable sedan. Is the Mercedes still available?",
+      status: "Pending",
+      createdAt_expr: "request.time"
+    }
+  ])
+  testDrive_insertMany(data: [
+    {
+      id: "9c8b7a6f-5e4d-3c2b-1a09-8f7e6d5c4b3a",
+      customerId: "0d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+      carId: "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+      scheduledDateTime_expr: "timestamp('2024-07-20T10:00:00Z')",
+      location: "Dealership Showroom",
+      status: "Scheduled",
+      notes: "Customer wants to test drive the red Porsche 911.",
+      createdAt_expr: "request.time"
+    }
+  ])
+}
